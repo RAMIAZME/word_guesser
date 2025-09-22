@@ -7,27 +7,27 @@
 # define GREEN "\033[32m"
 #define RESET "\033[0m"
 using namespace std;
-void space(string word, char answ, string u[100],int & hp, int &co,string l[100],int &coun){
- bool c=false; string t;
+void space(string word, char answ, string underline[100],int & hp, int &isdone,string used_letters[100],int &count){
+ bool found=false; string user_output_word;
 for (int i = 0; i < word.length(); i++){
     if (word.at(i) == (answ)){
-        u[i]=answ;
-        c=true;
+        underline[i]=answ;
+        found=true;
     }    
 }
 for (int i = 0; i < word.length(); i++){
-   cout << u[i];
+   cout << underline[i];
 }
  for (int i = 0; i < word.length(); i++){
-        t+=u[i];
-        if (t == word){
+        user_output_word+=underline[i];
+        if (user_output_word == word){
         cout<< GREEN << "\nYOU WON\n" << RESET;
-        co++;
+        isdone++;
         break;
     }
 }
-if (c){
-    if (co==1){
+if (found){
+    if (isdone==1){
         cout<<"";
     }
     else
@@ -42,70 +42,73 @@ else{
         cout << "\n";
     }
 }
-l[coun]=answ;
-coun++;
+used_letters[count]=answ;
+count++;
 cout << "You have used these letters: ";
-for (int i = 0; i < coun; i++)
+for (int i = 0; i < count; i++)
     {
-        cout << l[i] << " ";
+        cout << used_letters[i] << " ";
     }
 }
+void checking(string initial_word[]){
+
+}
 int main(){
-    string a[100],c,u[100],b,w="y",l[100],s;
-    char b1;
+    string initial_word[100],c,underline[100],b,answer="y",used_letters[100],line;
+    char char_input;
      ifstream words; 
     vector <string> word;
    words.open("dictionary.csv");
-    while (w=="y"){
-     int hp=5,pl,co=0,count=0;
+    while (answer=="y"){
+     int hp=5,num_of_players,isdone=0,count=0;
     cout << "Welcome to the word guesser, you have 5 lives, good luck guessing the word \n";
     cout << "How many Players are playing? 1 or 2\n";
-    cin >> pl;
-    if (pl == 1)
+    cin >> num_of_players;
+    if (num_of_players == 1)
     {
         cout << "Welcome to single player mode goodluck finding the word:\n" ;
-        while(getline(words,s)){
-        word.push_back(s);
+        while(getline(words,line)){
+        word.push_back(line);
     } 
     srand(time(0));
-   int r=0+rand()%466443;
-    for (int i = 0; i < word[r].length() ; i++){
-        u[i]="_";
-        cout << u[i];
+   int random_int=0+rand()%466443;
+    for (int i = 0; i < word[random_int].length() ; i++){
+        underline[i]="_";
+        cout << underline[i];
     }
     while(hp > 0){  
-            cout << "\n Enter the letter: "; cin >> b1;
-        space(word[r],b1,u,hp,co,l,count);
-        if (co==1){
+            cout << "\n Enter the letter: "; cin >> char_input;
+        space(word[random_int],char_input,underline,hp,isdone,used_letters,count);
+        if (isdone==1){
        break;
        } 
     cout << "\nYou have " << hp << " hp\n";
     }
     }
     else{
-        string m;
+        string multiplayer_word;
         cout << "Welcome to multiplayer mode\n ";
         cout << "Enter your word: \n";
-        cin >> m;
-        for (int i = 0; i < m.length(); i++){
-            a[i] = m.at(i);
-            u[i]="_";
+        cin >> multiplayer_word;
+        for (int i = 0; i < multiplayer_word.length(); i++){
+            initial_word[i] = multiplayer_word.at(i);
+            underline[i]="_";
         }
         for (int i = 0; i < 100; i++){
             cout << "\n";
         }
         cout << "Okay now its the guesser's turn goodluck\n";
-        for (int i = 0; i < m.length(); i++){
-                cout << u[i];
+        for (int i = 0; i < multiplayer_word.length(); i++){
+                cout << underline[i];
             }
         while(hp > 0){  
-            cout << "\n Enter the letter: "; cin >> b1;
-        space(m,b1,u,hp,co,l,count);
-        if (co==1){
+            cout << "\n Enter the letter: "; cin >> char_input;
+        space(multiplayer_word,char_input,underline,hp,isdone,used_letters,count);
+        if (isdone==1){
        break;
        } 
     cout << "You have " << hp << " hp\n";
 }
-}cout << "Try again? y/n\n"; cin >> w;
+}cout << "Try again? y/n\n"; cin >> answer;
 }
 }
